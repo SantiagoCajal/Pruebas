@@ -1,0 +1,30 @@
+{
+  "name": "proyecto",
+  "version": "1.0.0",
+  "description": "Proyecto FIS",
+  "main": "country.js",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint . --fix",
+    "format": "prettier . --write",
+    "pretest": "npm run format && npm run lint",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage"
+  },
+  "jest": {
+    "testEnvironment": "jsdom"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^16.5.0",
+    "jest": "^30.2.0",
+    "jest-environment-jsdom": "^30.2.0",
+    "prettier": "^3.6.2"
+  },
+  "dependencies": {
+    "eslint-plugin-prettier": "^5.5.4"
+  }
+}
