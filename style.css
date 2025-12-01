@@ -1,0 +1,755 @@
+body {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f5f6f7;
+  overflow-x: hidden;
+}
+
+/* === SIDEBAR === */
+.sidebar {
+  background-color: #e9ecef;
+  width: 250px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow-y: auto;
+}
+
+.sidebar h6 {
+  color: #6c757d;
+  margin-top: 20px;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  color: #343a40;
+  font-size: 0.95rem;
+  padding: 8px 0;
+  transition: color 0.2s;
+  text-decoration: none;
+}
+
+.sidebar .nav-link:hover {
+  color: #0059ff;
+}
+
+.sidebar .nav-link.active {
+  color: #000000;
+  font-weight: bold;
+}
+
+.sidebar .nav-link i {
+  margin-right: 10px;
+}
+
+/* === CONTENIDO PRINCIPAL === */
+
+.usuario {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.user-balance {
+  align-items: right;
+  margin-left: auto;
+  margin-right: 1rem;
+}
+.main-content {
+  flex: 1;
+  padding: 40px;
+  margin-left: 250px;
+  transition: margin-left 0.3s ease;
+}
+
+/* === Inicio === */
+
+.container {
+  display: flex;
+  justify-content: left;
+  align-items: flex-start;
+  gap: 4rem;
+  padding: 3rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #1d1d1f;
+}
+
+.activos,
+.portfolio {
+  background-color: #f2f3f7;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  height: 100%;
+}
+
+.activo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border-radius: 0.8rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.activo:hover {
+  transform: translateY(-3px);
+}
+
+.activo img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.info {
+  flex: 1;
+  margin-left: 1rem;
+}
+
+.info h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #000;
+}
+
+.info p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #1d1d1f;
+}
+
+.precio {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #000;
+  margin-right: 1rem;
+}
+
+.cambio {
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.portfolio {
+  background-color: #e9ecef;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.portfolio .card {
+  background-color: #e5e7eb;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  margin-top: 1rem;
+}
+
+span {
+  color: #1d1d1f;
+}
+
+.cards-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cards-container .card {
+  flex: 1;
+  min-width: 300px;
+  max-width: auto;
+}
+
+/* Responsive: cuando la pantalla sea chica */
+@media (max-width: 992px) {
+  .cards-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cards-container .card {
+    max-width: 100%;
+  }
+}
+
+/* === CABECERA === */
+.header {
+  position: sticky;
+  top: 0;
+  background: #f5f6f7;
+  padding-bottom: 10px;
+  z-index: 10;
+}
+
+/* === BOTÓN DE USUARIO === */
+.user-btn {
+  cursor: pointer;
+  border: none;
+  border-radius: 1rem;
+  width: 4rem;
+  height: 4rem;
+}
+
+.user-btn img {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+/* === BOTÓN MENU MOBILE === */
+.toggle-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  background-color: transparent;
+  color: #333;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  display: block;
+  z-index: 2001;
+}
+
+@media (max-width: 992px) {
+  .sidebar {
+    left: -250px;
+    z-index: 1050; /* por debajo hasta que se active */
+  }
+
+  .sidebar.active {
+    left: 0;
+    z-index: 2000; /* se pone arriba del contenido */
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.3); /* sombra copada */
+    height: 100%;
+  }
+
+  .main-content {
+    margin-left: 0;
+    position: relative;
+    z-index: 1; /* el contenido queda debajo */
+  }
+}
+
+/* === SECCIONES === */
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+/* === NAV “DESCUBRIR” === */
+#headerDescubrir {
+  border-bottom: 0.2rem solid #dee2e6;
+  margin-bottom: 2rem;
+  padding-bottom: 0.5rem;
+}
+
+#navDescubrir {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+#navDescubrir .nav-link {
+  color: #343a40;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border-radius: 1.2rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+#navDescubrir .nav-link:hover {
+  background-color: #dee2e6;
+  color: #000;
+}
+
+#navDescubrir .nav-link.active {
+  background-color: #252525b8;
+  color: white;
+  font-weight: 600;
+}
+
+/* === DESCUBRIR - TABLA DE ACTIVOS === */
+
+.buscar {
+  margin-left: auto;
+  display: flex;
+}
+
+.busqueda {
+  border: 1px solid #ced4da;
+  border-radius: 8px 0 0 8px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.busqueda:focus {
+  width: 20rem;
+  border-color: #000000;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.seccion-activos {
+  padding: 1.5rem 0;
+}
+
+.seccion-activos h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #2d4d2f;
+  margin-bottom: 1rem;
+}
+
+/* Contenedor responsivo */
+.tabla-contenedor {
+  overflow-x: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Tabla */
+.tabla-activos {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tabla-activos th {
+  padding: 0.9rem 1.2rem;
+  text-align: left;
+  font-size: 0.95rem;
+  border-bottom: 1px solid #e0e0e0;
+  color: #222;
+}
+
+.tabla-activos thead {
+  background: #d1d5db;
+  font-weight: 600;
+}
+
+.tabla-activos td {
+  background: #ffffff72;
+  font-weight: 400;
+}
+
+/* Estilo para los números positivos/negativos */
+.text-success {
+  color: #16a34a; /* verde más elegante */
+  font-weight: 600;
+}
+
+.text-danger {
+  color: #dc2626; /* rojo más elegante */
+  font-weight: 600;
+}
+
+/* Botón Invertir */
+.btn-invertir {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+.btn-invertir:hover {
+  background: #1d4ed8;
+}
+
+/* Celdas */
+.tabla-activos td {
+  padding: 0.8rem 1.2rem;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+/* Alternancia de color de fila (opcional) */
+.tabla-activos tr:nth-child(even) td {
+  background: #f9fafb;
+}
+
+/* Botones */
+.btn-grafico {
+  background: #3c2ed8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-grafico:hover {
+  background: #2b23b5;
+}
+
+.btnInvertir {
+  background: #22a847;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-invertir:hover {
+  background: #19803a;
+}
+
+/* Celdas especiales */
+.positivo {
+  color: #1ca94d;
+  font-weight: 600;
+}
+
+.negativo {
+  color: #e04b2b;
+  font-weight: 600;
+}
+
+/* Columna de activo (cuando agregues logos) */
+.activo-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.activo-info img {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+/* === PORTFOLIO === */
+.table-portfolio {
+  background-color: #e8e3a6;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table-portfolio th {
+  background-color: #d1d5db;
+  color: #333;
+}
+
+.table-portfolio td {
+  vertical-align: middle;
+}
+
+/* === pie === */
+.portfolio-summary {
+  position: fixed;
+  bottom: 0;
+  left: 250px;
+  right: 0;
+  background-color: #f5f6f7;
+  padding: 0.6rem 1rem;
+  border-top: 2px solid #dee2e6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: nowrap;
+  z-index: 999;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 992px) {
+  .portfolio-summary {
+    left: 0;
+  }
+}
+
+.summary-box {
+  background-color: #fff;
+  flex: 0 0 auto;
+  width: clamp(90px, 12vw, 140px);
+  padding: 0.4rem 0.6rem;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+}
+
+.summary-box h4 {
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  margin-bottom: 0;
+}
+
+.summary-box p {
+  font-size: clamp(0.7rem, 1vw, 0.85rem);
+  margin-bottom: 0.2rem;
+  color: #000000;
+}
+
+@media (max-width: 768px) {
+  .portfolio-summary {
+    gap: 0.6rem;
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .summary-box {
+    width: clamp(80px, 25vw, 100px);
+    padding: 0.3rem 0.4rem;
+  }
+}
+
+.cartaDescubrir {
+  width: 50%;
+  display: flex;
+  margin: auto;
+}
+
+.card-img {
+  width: 70%;
+  height: 50%;
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 5%;
+}
+
+.card h3.card-title {
+  font-size: 1.3rem;
+  font-weight: 400;
+  text-align: left;
+}
+
+.cardBajada {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #e04b2b;
+  text-align: left;
+}
+
+.cardSubida {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #1ca94d;
+  text-align: left;
+}
+
+/* popup */
+
+.error-box {
+  background: #ff4d4d;
+  padding: 12px 16px;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  margin-top: 10px;
+  box-shadow: 0 0 10px #ff4d4d88;
+}
+
+.hidden {
+  display: none;
+}
+
+.popup-overlay {
+  position: fixed; /* queda fijo lit */
+  top: 0; /* estas 4 hacen que ocupe todo */
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55); /* para que quede como efecto difuminado */
+  display: flex; /* estas 2 centran el popup*/
+  justify-content: center;
+  align-items: center;
+  z-index: 99999; /* para que quede sobre todo */
+  padding: 20px;
+}
+
+.popup-hidden {
+  display: none; /* hasta que se hace click en invertir y se remueve (en main.js) */
+}
+
+.popup-box {
+  position: relative;
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px 20px 20px 20px;
+  width: 90vw;
+  max-width: 500px;
+  max-height: 85vh;
+  overflow-y: auto; /* si queda largo el contenido para la pantalla (tipo altura) */
+  box-sizing: border-box;
+}
+
+.popup-close {
+  position: absolute;
+  top: 10px; /*estos dos para que quede arriba a la der del box */
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 6px;
+}
+
+.popup-input {
+  /*importe*/
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #000000;
+  border-radius: 8px;
+  font-size: 16px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.popup-row {
+  display: flex;
+  gap: 10px;
+}
+
+/* para cuando la pantalla es poco ancha, los inputs pasan a ocupar 100%  asi no se cortan*/
+@media (max-width: 480px) {
+  .popup-row {
+    flex-direction: column;
+  }
+  .popup-small {
+    width: 100%;
+  }
+}
+
+.popup-small {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid #000000;
+  border-radius: 8px;
+}
+
+input[placeholder="Stop-loss"]::placeholder {
+  color: #d63a3a;
+  box-sizing: border-box;
+}
+
+input[placeholder="Take profit"]::placeholder {
+  color: #1e9e3f;
+  box-sizing: border-box;
+}
+
+.popup-apalancamiento {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.ap-btn {
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #96d3a4; /*desp seleccionado mas oscurito*/
+  border: none;
+  cursor: pointer;
+}
+
+.popup-activo {
+  background: #ddd;
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 20px 0;
+  gap: 10px;
+}
+
+.popup-icon {
+  width: 35px;
+}
+
+.precio-actual {
+  margin-left: auto;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.popup-buttons-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.btn-compra {
+  background: #11aa41;
+  border: none;
+  padding: 12px 30px;
+  color: white;
+  font-size: 18px;
+  border-radius: 30px;
+}
+
+.btn-corto {
+  background: #d53434;
+  border: none;
+  padding: 12px 30px;
+  color: white;
+  font-size: 18px;
+  border-radius: 30px;
+}
+
+.popup-box h3 {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.ap-btn.selected {
+  background: #0fa34a;
+  color: white;
+}
+
+.popup-activo small {
+  color: #666;
+}
+/*mensajes de alerta*/
+#globalMessage {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  min-width: 280px;
+  max-width: 90%;
+  text-align: center;
+  font-weight: 600;
+  box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+#globalMessage.show {
+  opacity: 1;
+}
